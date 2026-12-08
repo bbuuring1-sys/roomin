@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0A12" />
+<meta name="description" content="루미나이 ROOMIN AI 홍대점 - 10초 AI 매칭 타입 테스트. 결과 화면을 2층에서 보여주면 웰컴 혜택 증정." />
+<meta property="og:title" content="오늘 밤, 나랑 찰떡인 매칭 타입은?" />
+<meta property="og:description" content="10초 AI 테스트하고 2층 웰컴 혜택 받기 · ROOMIN AI HONGDAE" />
+<title>ROOMIN AI · 오늘 밤 매칭 타입 테스트</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#0A0A12;
+    --bg-2:#0E0A1C;
+    --purple:#8B5CF6;
+    --blue:#3B82F6;
+    --purple-soft:rgba(139,92,246,.55);
+    --blue-soft:rgba(59,130,246,.5);
+    --text:#F4F2FF;
+    --text-dim:#A9A4C4;
+    --text-faint:#7A7593;
+    --line:rgba(255,255,255,.09);
+    --glass:linear-gradient(180deg, rgba(255,255,255,.062) 0%, rgba(255,255,255,.022) 100%);
+    --radius:22px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html,body{ margin:0; padding:0; background:var(--bg); }
+
+  body{
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+
+  /* ---------- background neon ---------- */
+  .glow{ position:fixed; pointer-events:none; z-index:0; filter:blur(60px); opacity:.55; }
+  .glow.g1{ width:320px; height:320px; top:-140px; left:-110px; border-radius:50%;
+    background:radial-gradient(circle, rgba(139,92,246,.85) 0%, rgba(139,92,246,0) 70%); animation:drift1 16s ease-in-out infinite alternate; }
+  .glow.g2{ width:300px; height:300px; bottom:-120px; right:-110px; border-radius:50%;
+    background:radial-gradient(circle, rgba(59,130,246,.75) 0%, rgba(59,130,246,0) 70%); animation:drift2 18s ease-in-out infinite alternate; }
+  .glow.g3{ width:260px; height:260px; top:42%; left:50%; transform:translateX(-50%); border-radius:50%;
+    background:radial-gradient(circle, rgba(139,92,246,.28) 0%, rgba(59,130,246,0) 72%); opacity:.5; }
+  @keyframes drift1{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(30px,26px,0) } }
+  @keyframes drift2{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(-28px,-22px,0) } }
+
+  .noise{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.28;
+    background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size:3px 3px; mix-blend-mode:overlay;
+  }
+
+  /* ---------- app shell ---------- */
+  .app{
+    position:relative; z-index:2;
+    width:100%; max-width:430px; margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+
+  .screen{
+    display:none;
+    min-height:100vh;
+    min-height:100dvh;
+    flex-direction:column;
+    padding:calc(env(safe-area-inset-top, 0px) + 20px) 22px calc(env(safe-area-inset-bottom, 0px) + 26px);
+  }
+  .screen.is-active{ display:flex; animation:screenIn .5s var(--ease) both; }
+
+  @keyframes screenIn{
+    from{ opacity:0; transform:translateY(16px) scale(.994); }
+    to{ opacity:1; transform:none; }
+  }
+
+  /* ---------- brand ---------- */
+  .brandbar{ display:flex; align-items:center; justify-content:center; gap:8px; }
+  .wordmark{
+    display:flex; align-items:flex-start; gap:2px;
+    font-weight:900; letter-spacing:.14em; font-size:15px; color:#fff;
+    text-shadow:0 0 18px rgba(139,92,246,.55);
+  }
+  .wordmark .ai{
+    font-size:10px; font-weight:800; letter-spacing:.06em;
+    color:#C4B5FD; transform:translateY(1px);
+    text-shadow:0 0 14px rgba(139,92,246,.9);
+  }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:999px;
+    font-size:11px; font-weight:700; letter-spacing:.18em;
+    color:#DCD5FF;
+    background:linear-gradient(120deg, rgba(139,92,246,.20), rgba(59,130,246,.14));
+    border:1px solid rgba(139,92,246,.38);
+    box-shadow:0 0 26px rgba(139,92,246,.22) inset, 0 0 22px rgba(139,92,246,.14);
+    text-transform:uppercase;
+  }
+  .badge .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:linear-gradient(180deg,var(--purple),var(--blue));
+    box-shadow:0 0 10px var(--purple);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1) } 50%{ opacity:.45; transform:scale(.75) } }
+
+  /* ---------- intro ---------- */
+  #screen-intro{ justify-content:space-between; text-align:center; }
+  .intro-top{ flex:1; padding-top:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+  .orb{
+    position:relative; width:132px; height:132px; margin:38px 0 30px;
+    display:grid; place-items:center;
+  }
+  .orb .ring{
+    position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(139,92,246,.0), var(--purple), var(--blue), rgba(139,92,246,0));
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    animation:spin 7s linear infinite;
+  }
+  .orb .ring.r2{
+    inset:16px; opacity:.6; animation-duration:11s; animation-direction:reverse;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+  }
+  .orb .core{
+    width:74px; height:74px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, rgba(139,92,246,.95), rgba(59,130,246,.55) 58%, rgba(10,10,18,.9) 100%);
+    box-shadow:0 0 40px rgba(139,92,246,.55), 0 0 90px rgba(59,130,246,.3);
+    display:grid; place-items:center;
+    font-weight:900; font-size:22px; letter-spacing:.04em; color:#fff;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+
+  h1.hero{
+    margin:0; font-size:clamp(25px,7.4vw,29px); line-height:1.36; font-weight:800;
+    letter-spacing:-0.035em;
+  }
+  h1.hero em{
+    font-style:normal;
+    background:linear-gradient(100deg,#F0EBFF 0%, #A78BFA 42%, #60A5FA 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 20px rgba(139,92,246,.45));
+  }
+  .hero-sub{
+    margin:16px 0 0; font-size:14.5px; line-height:1.62; color:var(--text-dim); font-weight:500;
+  }
+  .hero-sub b{ color:#DDD6FE; font-weight:700; }
+
+  .intro-pills{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:22px; }
+  .intro-pills span{
+    padding:6px 11px; border-radius:99px; font-size:11px; font-weight:600; color:#B9B2D8;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.10);
+  }
+
+  .intro-bottom{ display:flex; flex-direction:column; gap:14px; }
+
+  .cta{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:19px 20px; border:0; border-radius:18px;
+    font-family:inherit; font-size:16px; font-weight:800; letter-spacing:-0.02em; color:#fff;
+    background:linear-gradient(100deg,var(--purple) 0%, #6D5CF0 45%, var(--blue) 100%);
+    box-shadow:0 10px 34px rgba(109,92,240,.45), 0 0 0 1px rgba(255,255,255,.10) inset;
+    cursor:pointer; overflow:hidden;
+    transition:transform .16s var(--ease), box-shadow .2s var(--ease);
+  }
+  .cta::after{
+    content:""; position:absolute; top:0; left:-60%; width:45%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.34), transparent);
+    animation:sheen 3.4s ease-in-out infinite;
+  }
+  @keyframes sheen{ 0%{ left:-60% } 55%{ left:120% } 100%{ left:120% } }
+  .cta:active{ transform:scale(.975); box-shadow:0 6px 20px rgba(109,92,240,.4); }
+  .cta .arrow{ font-size:14px; transform:translateY(1px); }
+
+  .meta-line{
+    text-align:center; font-size:11.5px; color:var(--text-faint); letter-spacing:.01em;
+  }
+  .meta-line span{ color:#B9B2D8; }
+
+  /* ---------- quiz ---------- */
+  #screen-quiz{ }
+  .quiz-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .step-label{ font-size:11px; font-weight:700; letter-spacing:.2em; color:#A79DD6; text-transform:uppercase; }
+  .step-label b{ color:#fff; font-weight:800; }
+
+  .segs{ display:flex; gap:6px; margin-top:18px; }
+  .seg{
+    flex:1; height:4px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden;
+  }
+  .seg i{
+    display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg,var(--purple),var(--blue));
+    box-shadow:0 0 12px rgba(139,92,246,.75);
+    transition:width .5s var(--ease);
+  }
+  .seg.done i{ width:100%; }
+  .seg.now i{ width:100%; }
+
+  .q-body{ margin-top:auto; margin-bottom:auto; padding:34px 0 10px; }
+  .q-kicker{
+    font-size:12px; font-weight:700; color:var(--purple); letter-spacing:.14em; text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .q-title{
+    margin:0 0 26px; font-size:clamp(22px,6.4vw,25px); line-height:1.42; font-weight:800; letter-spacing:-0.03em;
+  }
+  .q-title small{ display:block; margin-top:8px; font-size:13px; font-weight:500; color:var(--text-faint); letter-spacing:0; }
+
+  .opts{ display:flex; flex-direction:column; gap:11px; }
+  .opt{
+    display:flex; align-items:center; gap:14px; width:100%;
+    padding:17px 16px; border-radius:20px; text-align:left;
+    background:var(--glass); border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
+    color:var(--text); font-family:inherit; cursor:pointer;
+    box-shadow:0 8px 26px rgba(0,0,0,.28);
+    transition:transform .16s var(--ease), border-color .2s, box-shadow .25s, background .25s;
+    animation:optIn .45s var(--ease) both;
+  }
+  .opt:nth-child(1){ animation-delay:.04s } .opt:nth-child(2){ animation-delay:.10s } .opt:nth-child(3){ animation-delay:.16s }
+  @keyframes optIn{ from{ opacity:0; transform:translateY(12px) } to{ opacity:1; transform:none } }
+
+  .opt .em{
+    flex:0 0 auto; width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+    font-size:21px; line-height:1;
+    background:linear-gradient(150deg, rgba(139,92,246,.24), rgba(59,130,246,.16));
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .opt .txt{ display:flex; flex-direction:column; gap:3px; }
+  .opt .txt strong{ font-size:15px; font-weight:700; letter-spacing:-0.02em; }
+  .opt .txt span{ font-size:12px; color:var(--text-faint); }
+
+  .opt:active{ transform:scale(.975); }
+  .opt.picked{
+    border-color:rgba(139,92,246,.85);
+    background:linear-gradient(150deg, rgba(139,92,246,.26), rgba(59,130,246,.14));
+    box-shadow:0 0 0 1px rgba(139,92,246,.65), 0 0 34px rgba(139,92,246,.45);
+    transform:scale(.985);
+  }
+  .opt.picked .em{ background:linear-gradient(150deg, rgba(139,92,246,.85), rgba(59,130,246,.7)); }
+
+  .quiz-foot{ text-align:center; font-size:11.5px; color:var(--text-faint); padding-top:18px; }
+
+  /* ---------- loading ---------- */
+  #screen-loading{ justify-content:center; align-items:center; text-align:center; gap:0; }
+  .loader{ position:relative; width:112px; height:112px; display:grid; place-items:center; margin-bottom:34px; }
+  .loader .ping{
+    position:absolute; inset:0; border-radius:50%; border:1px solid rgba(139,92,246,.5);
+    animation:ping 2s ease-out infinite;
+  }
+  .loader .ping:nth-child(2){ animation-delay:.7s; border-color:rgba(59,130,246,.45); }
+  .loader .spin{
+    width:74px; height:74px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.08);
+    border-top-color:var(--purple); border-right-color:var(--blue);
+    animation:spin 1s linear infinite;
+    box-shadow:0 0 30px rgba(139,92,246,.35);
+  }
+  .loader .mid{
+    position:absolute; font-weight:900; font-size:15px; letter-spacing:.06em;
+    color:#EDE9FE; text-shadow:0 0 16px rgba(139,92,246,.9);
+  }
+  @keyframes ping{ 0%{ transform:scale(.62); opacity:.85 } 100%{ transform:scale(1.12); opacity:0 } }
+
+  .loading-title{ font-size:18px; font-weight:800; letter-spacing:-0.02em; margin:0 0 10px; }
+  .loading-sub{ font-size:13px; color:var(--text-dim); min-height:20px; }
+  .dots::after{ content:""; animation:dots 1.2s steps(4,end) infinite; }
+  @keyframes dots{ 0%{ content:"" } 25%{ content:"." } 50%{ content:".." } 75%{ content:"..." } }
+
+  .loadbar{ margin-top:26px; width:190px; height:3px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; }
+  .loadbar i{ display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg,var(--purple),var(--blue));
+    box-shadow:0 0 12px rgba(139,92,246,.8);
+    animation:fill 1.25s var(--ease) forwards; }
+  @keyframes fill{ to{ width:100% } }
+
+  /* ---------- result ---------- */
+  #screen-result{ gap:0; }
+  .res-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .res-tag{
+    font-size:10.5px; font-weight:800; letter-spacing:.2em; color:#C4B5FD; text-transform:uppercase;
+  }
+  .res-tag .dot{ display:inline-block; width:5px; height:5px; border-radius:50%; background:#A78BFA; margin-right:7px;
+    box-shadow:0 0 8px var(--purple); vertical-align:middle; }
+
+  .result-card{ position:relative; padding:22px 18px 20px; border-radius:26px; overflow:hidden;
+    background:linear-gradient(165deg, rgba(139,92,246,.20) 0%, rgba(59,130,246,.10) 42%, rgba(255,255,255,.03) 100%);
+    border:1px solid rgba(139,92,246,.30);
+    box-shadow:0 20px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04) inset;
+    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  }
+  .result-card::before{
+    content:""; position:absolute; top:-60px; right:-50px; width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle, rgba(139,92,246,.55), transparent 68%); filter:blur(18px);
+  }
+  .rc-label{ position:relative; font-size:11px; font-weight:700; letter-spacing:.16em; color:#B8AEDF; text-transform:uppercase; }
+  .type-name{
+    position:relative; margin:8px 0 13px; font-size:clamp(23px,6.6vw,26px); line-height:1.34; font-weight:900; letter-spacing:-0.035em;
+  }
+  .type-name em{ font-style:normal;
+    background:linear-gradient(100deg,#E9E3FF, #C4B5FD 45%, #93C5FD);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(139,92,246,.5));
+  }
+  .type-line{ position:relative; font-size:13.5px; line-height:1.6; color:#C9C3E4; }
+  .type-line .tail{ display:block; margin-top:8px; font-size:12.5px; color:#A9A4C4; }
+
+  .score-row{ position:relative; display:flex; align-items:center; gap:14px; margin-top:16px; padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.09); }
+  .score{ display:flex; align-items:baseline; gap:2px; }
+  .score b{
+    font-size:40px; font-weight:900; letter-spacing:-0.05em; line-height:1;
+    background:linear-gradient(180deg,#fff,#B9A8FF);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 22px rgba(139,92,246,.6));
+    font-variant-numeric:tabular-nums;
+  }
+  .score span{ font-size:15px; font-weight:800; color:#B9A8FF; }
+  .score-meta{ display:flex; flex-direction:column; gap:3px; }
+  .score-meta strong{ font-size:12.5px; font-weight:700; color:#EDE9FE; }
+  .score-meta span{ font-size:11.5px; color:var(--text-faint); }
+
+  .chips{ position:relative; display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+  .chip{ font-size:11.5px; font-weight:600; padding:6px 11px; border-radius:99px;
+    color:#D7CFFF; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.28); }
+
+  .spec{
+    display:flex; align-items:center; gap:12px; margin-top:10px; padding:13px 15px; border-radius:17px;
+    background:var(--glass); border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  }
+  .spec .ico{ flex:0 0 auto; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:16px;
+    background:linear-gradient(150deg, rgba(139,92,246,.22), rgba(59,130,246,.14)); border:1px solid rgba(255,255,255,.09); }
+  .spec .body{ display:flex; flex-direction:column; gap:3px; }
+  .spec .k{ font-size:10.5px; font-weight:700; letter-spacing:.14em; color:var(--text-faint); text-transform:uppercase; }
+  .spec .v{ font-size:13.5px; font-weight:700; color:#EDE9FE; line-height:1.4; }
+  .spec .v b{ display:block; font-weight:700; }
+  .spec .v small{ display:block; margin-top:2px; font-size:11.5px; font-weight:500; color:var(--text-faint); }
+
+  .spacer{ height:14px; }
+
+  /* coupon */
+  .coupon{
+    position:relative; border-radius:22px; overflow:hidden; padding:18px 18px 16px;
+    background:linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.03));
+    border:1px dashed rgba(196,181,253,.45);
+    box-shadow:0 16px 44px rgba(0,0,0,.42);
+    -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  }
+  .coupon::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 88% 0%, rgba(59,130,246,.22), transparent 60%);
+  }
+  .coupon-head{ position:relative; display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; color:#F5F2FF; }
+  .coupon-head .gift{ font-size:17px; }
+  .coupon-main{ position:relative; margin:11px 0 0; font-size:14px; line-height:1.6; font-weight:700; color:#EDE9FE; letter-spacing:-0.02em; }
+  .coupon-main small{ display:block; margin-top:7px; font-size:12px; font-weight:500; color:#A9A4C4; letter-spacing:0; }
+  .coupon-main b{ display:block; font-weight:800; letter-spacing:-0.02em; }
+  .coupon-main .l2{ font-size:13.5px; white-space:nowrap; }
+  @media (max-width:374px){ .coupon-main{ font-size:13.5px } .coupon-main .l2{ font-size:12.5px } }
+  .coupon-foot{ position:relative; display:flex; align-items:center; gap:6px; margin-top:12px; padding-top:11px;
+    border-top:1px dashed rgba(255,255,255,.13); font-size:12px; color:#B8B2D4; }
+  .coupon-code{ margin-left:auto; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:#8B7FD6; }
+
+  .res-actions{ display:flex; flex-direction:column; gap:9px; margin-top:auto; padding-top:16px; }
+  .ghost{
+    width:100%; padding:14px; border-radius:16px; font-family:inherit; font-size:14px; font-weight:700;
+    color:#D8D2F0; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.11);
+    cursor:pointer; transition:transform .16s var(--ease), background .2s;
+  }
+  .ghost:active{ transform:scale(.98); background:rgba(255,255,255,.08); }
+  .res-note{ text-align:center; font-size:11px; color:var(--text-faint); }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g3" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ================= INTRO ================= -->
+    <section class="screen is-active" id="screen-intro" aria-label="시작">
+      <div class="intro-top">
+        <div class="badge"><span class="dot"></span>ROOMIN AI · HONGDAE</div>
+
+        <div class="orb" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="core">AI</div>
+        </div>
+
+        <h1 class="hero">오늘 밤, 나랑<br /><em>찰떡인 매칭 타입</em>은?</h1>
+        <p class="hero-sub">10초 AI 테스트하고<br /><b>2층 웰컴 혜택</b> 받기</p>
+
+        <div class="intro-pills" aria-hidden="true">
+          <span>⚡ 10초 완료</span>
+          <span>🎁 2층 쿠폰</span>
+          <span>🔒 회원가입 없음</span>
+        </div>
+      </div>
+
+      <div class="intro-bottom">
+        <button class="cta" id="startBtn" type="button">10초 AI 테스트 시작 <span class="arrow">→</span></button>
+        <p class="meta-line">📍 서울 마포구 잔다리로 3, <span>2층</span></p>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="screen" id="screen-quiz" aria-label="질문">
+      <div class="quiz-head">
+        <div class="step-label"><b id="stepNow">01</b> / 03</div>
+        <div class="wordmark" aria-label="ROOMIN AI">ROOMIN<span class="ai">AI</span></div>
+      </div>
+      <div class="segs" aria-hidden="true">
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+      </div>
+
+      <div class="q-body" id="qBody" aria-live="polite"></div>
+      <div class="quiz-foot">정답은 없어요 · 끌리는 쪽을 눌러주세요</div>
+    </section>
+
+    <!-- ================= LOADING ================= -->
+    <section class="screen" id="screen-loading" aria-label="분석 중" aria-live="polite">
+      <div class="loader" aria-hidden="true">
+        <div class="ping"></div>
+        <div class="ping"></div>
+        <div class="spin"></div>
+        <div class="mid">AI</div>
+      </div>
+      <p class="loading-title" id="loadingTitle">AI가 오늘 밤 매칭 타입을 분석 중<span class="dots"></span></p>
+      <p class="loading-sub" id="loadingSub">취향 벡터를 계산하고 있어요</p>
+      <div class="loadbar" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section class="screen" id="screen-result" aria-label="결과">
+      <div class="res-head">
+        <div class="res-tag"><span class="dot"></span>YOUR MATCH TYPE</div>
+        <div class="wordmark" aria-label="ROOMIN AI">ROOMIN<span class="ai">AI</span></div>
+      </div>
+
+      <div class="result-card">
+        <div class="rc-label">오늘 밤의 매칭 타입</div>
+        <h2 class="type-name" id="typeName">—</h2>
+        <p class="type-line" id="typeLine">—</p>
+
+        <div class="score-row">
+          <div class="score"><b id="scoreNum">0</b><span>%</span></div>
+          <div class="score-meta">
+            <strong>매칭률</strong>
+            <span id="scoreNote">오늘 밤 루미나이 AI 기준</span>
+          </div>
+        </div>
+
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="spec">
+        <div class="ico" aria-hidden="true">🍸</div>
+        <div class="body">
+          <div class="k">추천 웰컴 드링크</div>
+          <div class="v" id="drinkVal">—</div>
+        </div>
+      </div>
+
+      <div class="spec">
+        <div class="ico" aria-hidden="true">✨</div>
+        <div class="body">
+          <div class="k">오늘 밤 추천 분위기</div>
+          <div class="v" id="moodVal">—</div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="coupon">
+        <div class="coupon-head"><span class="gift" aria-hidden="true">🎁</span>2층 입장 시 이 화면을 보여주세요</div>
+        <p class="coupon-main">
+          <b class="l1">밤 8시 전 여성 고객 방문 시</b>
+          <b class="l2">프리미엄 칵테일(요구르트소주·칵테일)</b>
+          <b class="l3">또는 약과 아이스크림 증정</b>
+          <small>테이블당 1회 증정</small>
+        </p>
+        <div class="coupon-foot">
+          <span aria-hidden="true">📍</span>서울 마포구 잔다리로 3, 2층 (바로 위층)
+          <span class="coupon-code">2F WELCOME</span>
+        </div>
+      </div>
+
+      <div class="res-actions">
+        <button class="ghost" id="retryBtn" type="button">다시 테스트하기</button>
+        <p class="res-note">궁금하면 2층에서 직원에게 보여주세요 🙂</p>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var QUESTIONS = [
+    {
+      kicker: "Q1 · TENSION",
+      title: "오늘 밤 내 술자리 텐션은?",
+      options: [
+        { emoji: "\uD83E\uDD42", label: "도란도란 깊은 대화파", sub: "조용히 마주 앉아 이야기꽃" },
+        { emoji: "\uD83D\uDD25", label: "게임·건배 신나는 텐션파", sub: "한 잔에 분위기 확 올리는 스타일" },
+        { emoji: "\uD83D\uDE0E", label: "분위기 따라 유연한 믹스파", sub: "그날 그 자리에 맞춰 자연스럽게" }
+      ]
+    },
+    {
+      kicker: "Q2 · FIRST IMPRESSION",
+      title: "끌리는 상대의 첫인상 분위기는?",
+      options: [
+        { emoji: "\uD83D\uDC36", label: "다정하고 장난기 많은 댕댕이형", sub: "웃음 많고 리액션 좋은 사람" },
+        { emoji: "\uD83E\uDD8A", label: "센스 있고 리드하는 여우형", sub: "말솜씨 좋고 분위길 끄는 사람" },
+        { emoji: "\uD83D\uDC31", label: "차분하고 눈빛 좋은 시크냥이형", sub: "말수는 적어도 분위기 있는 사람" }
+      ]
+    },
+    {
+      kicker: "Q3 · MATCH MODE",
+      title: "오늘 밤 선호하는 매칭 모드는?",
+      options: [
+        { emoji: "\uD83D\uDCAC", label: "가볍게 한잔하며 아이스브레이킹", sub: "부담 없이 첫 대화부터" },
+        { emoji: "\uD83C\uDFAF", label: "취향 딱 맞는 상대와 심쿵 매칭", sub: "한 명에게 집중하는 1:1 매칭" },
+        { emoji: "\uD83C\uDF89", label: "다 같이 어울리는 룸 파티", sub: "여럿이 어울려 노는 하이텐션" }
+      ]
+    }
+  ];
+
+  /* 9 archetypes: key = tension + "-" + impression */
+  var ARCHETYPES = {
+    "0-0": { name: "달콤한 새벽 수다러", line: "말랑한 리액션으로 대화를 밤새 이어가는 타입. 상대가 편하게 말을 꺼내게 만드는 게 무기예요." },
+    "0-1": { name: "은근슬쩍 리드하는 밤샘 토커", line: "가볍게 던진 한마디로 대화의 방향을 잡는 타입. 조용한 자리일수록 존재감이 커져요." },
+    "0-2": { name: "조용히 스며드는 눈빛 수집가", line: "말수는 적어도 표정과 눈빛으로 다 하는 타입. 대화가 깊어질수록 매력이 올라가요." },
+    "1-0": { name: "텐션 만렙 분위기 메이커", line: "웃음소리만으로 테이블 온도를 올리는 타입. 첫 잔부터 건배가 자연스럽게 나와요." },
+    "1-1": { name: "게임 판을 쥔 승부사", line: "건배 타이밍과 게임 흐름을 쥐고 흔드는 타입. 오늘 밤 주인공은 당신이에요." },
+    "1-2": { name: "쿨하게 판 뒤집는 하이텐션냥이", line: "조용히 시작해 한 번에 분위기를 뒤집는 타입. 그 반전이 가장 센 매력이에요." },
+    "2-0": { name: "어디서든 통하는 밸런스 히어로", line: "어떤 자리에 놓여도 사랑받는 타입. 처음 만난 사람과도 금세 편해져요." },
+    "2-1": { name: "눈치 빠른 플러팅 큐레이터", line: "분위기를 읽고 한 발 먼저 다가가는 타입. 상대의 취향을 정확히 짚어내요." },
+    "2-2": { name: "취향 저격하는 시크한 올라운더", line: "말은 아껴도 취향은 정확한 타입. 취향이 맞는 상대에겐 한없이 다정해져요." }
+  };
+
+  var MODE_TAIL = [
+    "오늘은 첫 잔으로 문을 여는 게 답이에요. 가벼운 대화로 상대의 취향부터 훑어보세요.",
+    "오늘의 목표는 '딱 한 명'. 대화가 통하는 상대가 보이면 망설이지 말고 매칭을 걸어보세요.",
+    "혼자보다 여럿이 편한 날. 룸 전체를 무대로 쓰면 오늘 텐션이 가장 잘 살아나요."
+  ];
+
+  var DRINKS = [
+    { name: "요구르트소주", note: "부드러운 목넘김에 대화가 길어져요" },
+    { name: "퍼플 네온 하이볼", note: "색이 살아 사진도 잘 나오는 한 잔" },
+    { name: "자몽 스파클링 칵테일", note: "누구나 좋아하는 산뜻한 시작" }
+  ];
+
+  var MOODS = [
+    "다정한 스몰토크가 잘 통하는 아늑한 프라이빗 룸",
+    "네온 조명 아래, 눈치 빠른 티키타카가 오가는 자리",
+    "조명 낮춘 구석 자리에서 조용히 마주 앉는 분위기"
+  ];
+
+  var CHIP_SETS = [
+    ["#깊은대화", "#다정함", "#새벽감성"],
+    ["#하이텐션", "#건배각", "#게임메이커"],
+    ["#유연함", "#밸런스", "#올라운더"]
+  ];
+
+  /* ---------------- state ---------------- */
+  var picks = [];
+  var current = 0;
+  var busy = false;
+  var timers = [];
+
+  var el = {
+    intro: document.getElementById("screen-intro"),
+    quiz: document.getElementById("screen-quiz"),
+    loading: document.getElementById("screen-loading"),
+    result: document.getElementById("screen-result"),
+    qBody: document.getElementById("qBody"),
+    stepNow: document.getElementById("stepNow"),
+    segs: document.querySelectorAll(".seg"),
+    typeName: document.getElementById("typeName"),
+    typeLine: document.getElementById("typeLine"),
+    scoreNum: document.getElementById("scoreNum"),
+    scoreNote: document.getElementById("scoreNote"),
+    chips: document.getElementById("chips"),
+    drinkVal: document.getElementById("drinkVal"),
+    moodVal: document.getElementById("moodVal"),
+    loadingSub: document.getElementById("loadingSub")
+  };
+
+  function show(elTarget) {
+    [el.intro, el.quiz, el.loading, el.result].forEach(function (s) {
+      s.classList.toggle("is-active", s === elTarget);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function clearTimers() {
+    timers.forEach(function (t) { clearTimeout(t); });
+    timers = [];
+  }
+  function later(fn, ms) {
+    var t = setTimeout(fn, ms);
+    timers.push(t);
+    return t;
+  }
+
+  /* ---------------- quiz render ---------------- */
+  function renderQuestion() {
+    var q = QUESTIONS[current];
+    el.stepNow.textContent = "0" + (current + 1);
+
+    el.segs.forEach(function (seg, i) {
+      seg.classList.toggle("done", i < current);
+      seg.classList.toggle("now", i === current);
+    });
+
+    var frag = document.createElement("div");
+    frag.className = "q-body-inner";
+
+    var kicker = document.createElement("div");
+    kicker.className = "q-kicker";
+    kicker.textContent = q.kicker;
+
+    var h = document.createElement("h2");
+    h.className = "q-title";
+    h.textContent = q.title;
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+
+    q.options.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("data-index", String(i));
+
+      var em = document.createElement("span");
+      em.className = "em";
+      em.setAttribute("aria-hidden", "true");
+      em.textContent = o.emoji;
+
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      var strong = document.createElement("strong");
+      strong.textContent = o.label;
+      var small = document.createElement("span");
+      small.textContent = o.sub;
+      txt.appendChild(strong);
+      txt.appendChild(small);
+
+      b.appendChild(em);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i, b, opts); });
+      opts.appendChild(b);
+    });
+
+    el.qBody.innerHTML = "";
+    el.qBody.appendChild(kicker);
+    el.qBody.appendChild(h);
+    el.qBody.appendChild(opts);
+  }
+
+  function pick(index, btn, opts) {
+    if (busy) return;
+    busy = true;
+
+    Array.prototype.forEach.call(opts.children, function (c) {
+      c.classList.remove("picked");
+    });
+    btn.classList.add("picked");
+    picks[current] = index;
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+
+    later(function () {
+      busy = false;
+      if (current < QUESTIONS.length - 1) {
+        current += 1;
+        renderQuestion();
+      } else {
+        startAnalyzing();
+      }
+    }, 300);
+  }
+
+  /* ---------------- analyzing ---------------- */
+  var SUB_LINES = [
+    "취향 벡터를 계산하고 있어요",
+    "오늘의 텐션을 매칭 중이에요",
+    "2층 룸 데이터와 비교하고 있어요",
+    "거의 다 됐어요"
+  ];
+
+  function startAnalyzing() {
+    show(el.loading);
+
+    // restart the load-bar animation
+    var bar = el.loading.querySelector(".loadbar i");
+    if (bar) {
+      bar.style.animation = "none";
+      void bar.offsetWidth;
+      bar.style.animation = "";
+    }
+
+    var si = 0;
+    el.loadingSub.textContent = SUB_LINES[0];
+    var subTimer = setInterval(function () {
+      si = (si + 1) % SUB_LINES.length;
+      el.loadingSub.textContent = SUB_LINES[si];
+    }, 340);
+    timers.push(subTimer);
+
+    later(function () {
+      clearInterval(subTimer);
+      renderResult();
+    }, 1250);
+  }
+
+  /* ---------------- result ---------------- */
+  function renderResult() {
+    var t = picks[0] || 0;   // tension
+    var im = picks[1] || 0;  // impression
+    var m = picks[2] || 0;   // mode
+
+    var arch = ARCHETYPES[t + "-" + im];
+    var rate = 92 + ((t * 5 + im * 3 + m * 7) % 7); // 92 ~ 98
+
+    el.typeName.innerHTML = "<em>" + arch.name + "</em>";
+    el.typeLine.innerHTML = "";
+    el.typeLine.appendChild(document.createTextNode(arch.line));
+    var tail = document.createElement("span");
+    tail.className = "tail";
+    tail.textContent = MODE_TAIL[m];
+    el.typeLine.appendChild(tail);
+
+    var d = DRINKS[t];
+    el.drinkVal.innerHTML = "<b>" + d.name + "</b><small>" + d.note + "</small>";
+    el.moodVal.textContent = MOODS[im];
+    el.scoreNote.textContent = "오늘 밤 루미나이 AI 기준";
+
+    el.chips.innerHTML = "";
+    var chips = CHIP_SETS[t].concat(["#" + (m === 0 ? "아이스브레이킹" : m === 1 ? "심쿵매칭" : "룸파티")]);
+    chips.forEach(function (c) {
+      var s = document.createElement("span");
+      s.className = "chip";
+      s.textContent = c;
+      el.chips.appendChild(s);
+    });
+
+    show(el.result);
+    countUp(rate);
+  }
+
+  function countUp(target) {
+    var start = null;
+    var dur = 900;
+    var from = 60;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.scoreNum.textContent = String(Math.round(from + (target - from) * eased));
+      if (p < 1) requestAnimationFrame(frame);
+      else el.scoreNum.textContent = String(target);
+    }
+    el.scoreNum.textContent = String(from);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------------- reset / start ---------------- */
+  function startTest() {
+    clearTimers();
+    picks = [];
+    current = 0;
+    busy = false;
+    renderQuestion();
+    show(el.quiz);
+  }
+
+  document.getElementById("startBtn").addEventListener("click", startTest);
+  document.getElementById("retryBtn").addEventListener("click", function () {
+    clearTimers();
+    show(el.intro);
+    picks = [];
+    current = 0;
+    busy = false;
+  });
+})();
+</script>
+</body>
+</html>
