@@ -385,6 +385,100 @@
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   }
+
+  /* ---------- 가독성 리뉴얼 ---------- */
+  :root{
+    --text-dim:#C6C0DC;
+    --text-faint:#9E98BA;
+  }
+
+  .mascot{
+    position:relative; width:170px; height:170px; margin:24px 0 22px;
+    display:grid; place-items:center;
+  }
+  .mascot .ring{
+    position:absolute; inset:4px; border-radius:50%; opacity:.8;
+    background:conic-gradient(from 0deg, rgba(139,92,246,0), var(--purple), var(--blue), rgba(139,92,246,0));
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    animation:spin 8s linear infinite;
+  }
+  .mascot .ring.r2{ inset:24px; opacity:.45; animation-duration:13s; animation-direction:reverse;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px)); }
+  .mascot img{
+    position:relative; width:136px; height:136px; object-fit:contain;
+    filter:drop-shadow(0 14px 30px rgba(139,92,246,.5)) drop-shadow(0 0 16px rgba(139,92,246,.25));
+    animation:bob 4.8s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } }
+
+  .hero-sub{ font-size:15px; line-height:1.6; }
+  .intro-pills span{ font-size:11.5px; color:#CCC6E2; padding:7px 12px; }
+  .meta-line{ font-size:12px; }
+
+  .opt{ padding:16px 15px; gap:13px; }
+  .opt .em{
+    width:48px; height:48px; border-radius:15px; font-size:24px;
+    background:linear-gradient(150deg, rgba(139,92,246,.34), rgba(59,130,246,.22));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 6px 16px rgba(0,0,0,.28);
+  }
+  .opt .txt strong{ font-size:15.5px; line-height:1.35; }
+  .opt .txt span{ font-size:12.5px; line-height:1.45; color:#B6B0CE; }
+  .quiz-foot{ font-size:12px; }
+
+  .type-line{ font-size:14px; line-height:1.62; color:#D8D2EE; }
+  .type-line .tail{ font-size:13px; color:#B9B2D4; margin-top:9px; }
+
+  .score-row{ gap:16px; align-items:center; }
+  .score-ring{
+    position:relative; flex:0 0 auto; width:92px; height:92px; border-radius:50%; padding:5px;
+    background:conic-gradient(#A78BFA calc(var(--p, 0) * 1%), rgba(255,255,255,.10) 0);
+    box-shadow:0 0 26px rgba(139,92,246,.32);
+  }
+  .score-ring .score{
+    width:100%; height:100%; border-radius:50%;
+    display:flex; align-items:baseline; justify-content:center; gap:1px;
+    background:radial-gradient(circle at 50% 28%, rgba(32,23,58,.98), rgba(13,11,24,.99));
+  }
+  .score-ring .score b{ font-size:29px; }
+  .score-ring .score span{ font-size:12px; }
+  .score-meta strong{ font-size:13px; }
+  .score-meta span{ font-size:12px; color:#A9A3C4; }
+
+  .chip{ font-size:12px; }
+  .spec{ padding:14px 15px; gap:13px; }
+  .spec .ico{ width:38px; height:38px; border-radius:12px; font-size:18px;
+    background:linear-gradient(150deg, rgba(139,92,246,.30), rgba(59,130,246,.20)); }
+  .spec .k{ font-size:11px; color:#A9A2C6; }
+  .spec .v{ font-size:14px; line-height:1.45; }
+  .spec .v small{ font-size:12px; color:#A9A2C6; margin-top:3px; }
+
+  .coupon{
+    padding:17px 18px 15px;
+    border:1px solid rgba(196,181,253,.32);
+    background:linear-gradient(160deg, rgba(139,92,246,.18), rgba(59,130,246,.08) 55%, rgba(255,255,255,.03));
+  }
+  .coupon-top{ position:relative; display:flex; align-items:center; gap:8px; margin-bottom:13px; }
+  .coupon-tag{
+    font-size:10px; font-weight:800; letter-spacing:.16em; color:#fff;
+    padding:5px 9px; border-radius:7px;
+    background:linear-gradient(100deg, rgba(139,92,246,.75), rgba(59,130,246,.6));
+  }
+  .coupon-badge{
+    margin-left:auto; font-size:11px; font-weight:700; color:#DDD6F6;
+    padding:4px 9px; border-radius:99px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+  }
+  .coupon-title{ position:relative; margin:0 0 12px; font-size:16.5px; font-weight:900; letter-spacing:-0.025em; color:#fff; }
+  .coupon-list{ position:relative; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+  .coupon-list li{ position:relative; padding-left:13px; font-size:14px; line-height:1.5; font-weight:600; color:#EDE8FC; }
+  .coupon-list li::before{ content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:#A78BFA; }
+  .coupon-list li b{ font-weight:800; color:#fff; }
+  .coupon-foot{ position:relative; margin-top:13px; padding-top:11px; border-top:1px dashed rgba(255,255,255,.18); font-size:12px; color:#C2BCD9; }
+  .res-note{ font-size:12px; }
+
 </style>
 </head>
 <body>
@@ -400,10 +494,10 @@
       <div class="intro-top">
         <div class="badge"><span class="dot"></span>ROOMIN AI · HONGDAE</div>
 
-        <div class="orb" aria-hidden="true">
+        <div class="mascot" aria-hidden="true">
           <div class="ring"></div>
           <div class="ring r2"></div>
-          <div class="core">AI</div>
+          <img src="mc_lumi.png" alt="" decoding="async" />
         </div>
 
         <h1 class="hero">오늘 밤, 나랑<br /><em>찰떡인 매칭 타입</em>은?</h1>
@@ -464,7 +558,9 @@
         <p class="type-line" id="typeLine">—</p>
 
         <div class="score-row">
-          <div class="score"><b id="scoreNum">0</b><span>%</span></div>
+          <div class="score-ring" id="scoreRing" style="--p:0">
+            <div class="score"><b id="scoreNum">0</b><span>%</span></div>
+          </div>
           <div class="score-meta">
             <strong>매칭률</strong>
             <span id="scoreNote">오늘 밤 루미나이 AI 기준</span>
@@ -493,16 +589,18 @@
       <div class="spacer"></div>
 
       <div class="coupon">
-        <div class="coupon-head"><span class="gift" aria-hidden="true">🎁</span>2층 입장 시 이 화면을 보여주세요</div>
-        <p class="coupon-main">
-          <b class="l1">밤 8시 전 여성 고객 방문 시</b>
-          <b class="l2">프리미엄 칵테일(요구르트소주·칵테일)</b>
-          <b class="l3">또는 약과 아이스크림 증정</b>
-          <small>테이블당 1회 증정</small>
-        </p>
+        <div class="coupon-top">
+          <span class="coupon-tag">2F WELCOME COUPON</span>
+          <span class="coupon-badge">테이블당 1회</span>
+        </div>
+        <p class="coupon-title">2층에서 이 화면을 보여주세요</p>
+        <ul class="coupon-list">
+          <li>밤 8시 전 여성 고객 방문 시</li>
+          <li><b>프리미엄 칵테일</b> (요구르트소주 · 칵테일)</li>
+          <li>또는 <b>약과 아이스크림</b> 증정</li>
+        </ul>
         <div class="coupon-foot">
-          <span aria-hidden="true">📍</span>서울 마포구 잔다리로 3, 2층 (바로 위층)
-          <span class="coupon-code">2F WELCOME</span>
+          <span aria-hidden="true">📍</span>서울 마포구 잔다리로 3, 2층
         </div>
       </div>
 
@@ -603,6 +701,7 @@
     typeName: document.getElementById("typeName"),
     typeLine: document.getElementById("typeLine"),
     scoreNum: document.getElementById("scoreNum"),
+    scoreRing: document.getElementById("scoreRing"),
     scoreNote: document.getElementById("scoreNote"),
     chips: document.getElementById("chips"),
     drinkVal: document.getElementById("drinkVal"),
@@ -782,10 +881,12 @@
       var p = Math.min(1, (ts - start) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
       el.scoreNum.textContent = String(Math.round(from + (target - from) * eased));
+      if (el.scoreRing) el.scoreRing.style.setProperty("--p", String(Math.round(from + (target - from) * eased)));
       if (p < 1) requestAnimationFrame(frame);
-      else el.scoreNum.textContent = String(target);
+      else { el.scoreNum.textContent = String(target); if (el.scoreRing) el.scoreRing.style.setProperty("--p", String(target)); }
     }
     el.scoreNum.textContent = String(from);
+    if (el.scoreRing) el.scoreRing.style.setProperty("--p", "0");
     requestAnimationFrame(frame);
   }
 
